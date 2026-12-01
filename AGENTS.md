@@ -121,8 +121,8 @@ into `web/src/main/resources/static`.
 ## Release
 
 Bump both `versionCode` (increment by 1) and `versionName` in `app/build.gradle.kts`, commit as
-`chore: bump version to <version>`, then follow `.agents/skills/publish-release/SKILL.md`: bilingual
-changelog aggregated from commits since the last tag (≤10 bullets, no jargon), create the GitHub release
-with tag = version (no `v`), upload only the arm64 APK renamed `rikkahub-<version>-arm64-v8a.apk`, and
-upload `mapping-<version>.zip` (zipped `mapping.txt`) for crash de-obfuscation. `.github/workflows/daily-build.yml`
-publishes a `nightly` prerelease when the last 24h had commits.
+`chore: bump version to <version>`, push, then push the tag `<version>` (no `v`). `.github/workflows/release.yml`
+verifies tag == `versionName`, builds the GitHub APK, and creates a **draft** release with the arm64 APK
+(`rikkahub-<version>-arm64-v8a.apk`) and `mapping-<version>.zip`; fill in the bilingual changelog and publish the
+draft (see `.agents/skills/publish-release/SKILL.md`). This repo publishes only to GitHub, never to Google Play.
+`.github/workflows/daily-build.yml` publishes a `nightly` prerelease when the last 24h had commits.
