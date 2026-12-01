@@ -85,6 +85,7 @@ import me.rerere.rikkahub.ui.components.richtext.MarkdownBlock
 import me.rerere.rikkahub.ui.components.richtext.SelectableContent
 import me.rerere.rikkahub.ui.components.richtext.ZoomableAsyncImage
 import me.rerere.rikkahub.ui.components.richtext.buildMarkdownPreviewHtml
+import me.rerere.rikkahub.ui.components.richtext.fenceRawSvg
 import me.rerere.rikkahub.ui.components.ui.ChainOfThought
 import me.rerere.rikkahub.ui.components.ui.Favicon
 import me.rerere.rikkahub.ui.components.ui.FaviconRow
@@ -445,7 +446,8 @@ private fun MessagePartsBlock(
                                     // 拆成多个气泡只影响显示，消息本身还是一条
                                     val paragraphs = remember(content, splitByParagraph) {
                                         if (splitByParagraph) {
-                                            splitMarkdownParagraphs(content).ifEmpty { listOf(content) }
+                                            // 先把裸 SVG 包成代码块，不然 SVG 里的空行会被拆到两个气泡里
+                                            splitMarkdownParagraphs(fenceRawSvg(content)).ifEmpty { listOf(content) }
                                         } else {
                                             listOf(content)
                                         }

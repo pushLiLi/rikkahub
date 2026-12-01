@@ -210,8 +210,10 @@ fun MarkdownBlock(
         )
     }
 
+    // 没加围栏的裸 <svg> 会被 BetterText 整个丢弃，先包成代码块交给 SVG 预览渲染
+    val normalizedContent = remember(content) { fenceRawSvg(content) }
     MaterialMarkdown(
-        content = content,
+        content = normalizedContent,
         modifier = modifier.padding(horizontal = 4.dp),
         style = style,
         theme = theme,

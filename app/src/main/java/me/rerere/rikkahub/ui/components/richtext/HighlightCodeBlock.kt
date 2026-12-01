@@ -89,8 +89,8 @@ import kotlin.time.Clock
 private const val COLLAPSE_LINES = 10
 private val PREVIEWABLE_LANGUAGES = setOf("html", "svg")
 
-// 有些模型会把 SVG 标成 xml/html/plaintext，源码本身以 <svg 开头的也当作图形处理
-private val SVG_CAPABLE_LANGUAGES = setOf("html", "xml", "plaintext")
+// 有些模型会把 SVG 标成 xml/html/plaintext/text，源码本身是 SVG 的也当作图形处理
+private val SVG_CAPABLE_LANGUAGES = setOf("html", "xml", "plaintext", "text")
 
 @Composable
 fun HighlightCodeBlock(
@@ -113,9 +113,8 @@ fun HighlightCodeBlock(
     val settings = LocalSettings.current
     val normalizedLanguage = remember(language) { language.lowercase() }
     val isSvg = remember(normalizedLanguage, code) {
-        normalizedLanguage == "svg" ||
-            (normalizedLanguage in SVG_CAPABLE_LANGUAGES &&
-                code.trimStart().startsWith("<svg", ignoreCase = true))
+        isSvgLanguage(normalizedLanguage) ||
+            (normalizedLanguage in SVG_CAPABLE_LANGUAGES && looksLikeSvg(code))
     }
     val canInlinePreview = completeCodeBlock && (normalizedLanguage in PREVIEWABLE_LANGUAGES || isSvg)
     // SVG 生成完成后直接显示图形，想看源码再点按钮切回去
