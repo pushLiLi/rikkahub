@@ -64,7 +64,8 @@ Updates:
 `.github/workflows/release.yml` 依赖三个仓库 secret：
 
 - `KEY_BASE64`：签名 keystore 的 base64（CI 还原成 `app/app.key`）
-- `SIGNING_CONFIG`：`local.properties` 内容，其中 `storeFile` 必须是 `app/app.key`
+- `SIGNING_CONFIG`：`local.properties` 内容，其中 `storeFile` 必须是 `app.key`（相对 app 模块目录解析，
+  写成 `app/app.key` 会变成 `app/app/app.key` 而找不到文件）
 - `GOOGLE_SERVICES_JSON`：`google-services.json` 内容（插件必需；仓库里只有被 ignored 的 dummy，缺了会在
   `:app:processGithubReleaseGoogleServices` 失败）
 
@@ -72,7 +73,7 @@ Updates:
 
 ```bash
 base64 -w0 ~/.android/debug.keystore | gh secret set KEY_BASE64 -R pushLiLi/rikkahub
-printf 'storeFile=app/app.key\nstorePassword=android\nkeyAlias=androiddebugkey\nkeyPassword=android\n' \
+printf 'storeFile=app.key\nstorePassword=android\nkeyAlias=androiddebugkey\nkeyPassword=android\n' \
   | gh secret set SIGNING_CONFIG -R pushLiLi/rikkahub
 cat app/src/release/google-services.json | gh secret set GOOGLE_SERVICES_JSON -R pushLiLi/rikkahub
 ```
